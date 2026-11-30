@@ -1249,7 +1249,7 @@ function celebrate(id){var b=BADGES.filter(function(x){return x[0]===id})[0];if(
     '<div class="shb"><button type="button" class="btn p full" data-share="badge" data-id="'+b[0]+'">Share it</button><button type="button" class="btn g full" data-close>Later</button></div></div>')}
 function checkNewBadges(){var got=BADGES.filter(bGot).map(function(b){return b[0]}),seen=store.get('ap-badges-seen',null);if(!seen){store.set('ap-badges-seen',got);return}
   var nw=got.filter(function(k){return seen.indexOf(k)<0});if(!nw.length)return;if(!$('#sheet').hidden||!$('#fs').hidden||$('.onb'))return;store.set('ap-badges-seen',seen.concat(nw));celebrate(nw[0])}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-share],[data-shf],[data-shgo],[data-shsave],[data-shcopy]');
+document.addEventListener('click',function(e){var t0=(e.composedPath&&e.composedPath()[0])||e.target;if(t0&&t0.nodeType!==1)t0=t0.parentElement;var t=t0&&t0.closest?t0.closest('[data-share],[data-shf],[data-shgo],[data-shsave],[data-shcopy]'):null;
   if(!t){setTimeout(checkNewBadges,700);return}var d=t.dataset;
   if(d.share){e.preventDefault();if(!$('#fs').hidden){closeFS();return setTimeout(function(){shareSheet(d.share,d.id)},320)}return shareSheet(d.share,d.id)}
   if(d.shf){SH.fmt=d.shf;$$('[data-shf]').forEach(function(z){z.setAttribute('aria-pressed',String(z===t))});return shRender()}
