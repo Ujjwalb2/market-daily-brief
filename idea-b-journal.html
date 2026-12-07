@@ -1991,7 +1991,7 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
     <button class="play" id="playBtn" aria-label="Play today's brief">▶</button>
     <div style="min-width:0">
       <div class="p-title" id="pTitle">Today's brief · 4:28</div>
-      <div class="p-sub" id="pSub">7 chapters · keeps playing on every tab</div>
+      <div class="p-sub" id="pSub">6 chapters · keeps playing on every tab</div>
       <div class="chapters" id="chapters"></div>
     </div>
     <button class="speed" id="speedBtn">1x</button>
@@ -2155,7 +2155,7 @@ $('#calClose').onclick=closeCal;
 $('#calModal').addEventListener('click',e=>{if(e.target.id==='calModal')closeCal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#calModal').hidden)closeCal()});
 
-const MVS=[{"n": "Bank of Baroda", "v": 5.77}, {"n": "Mahindra & Mahindra", "v": 5.3}, {"n": "Samvardhana Motherson", "v": 4.81}, {"n": "Adani Ports", "v": -1.84}, {"n": "LTM", "v": -2.16}, {"n": "Adani Green Energy", "v": -3.26}],SECS=[{"n": "PSU Bank", "v": 2.94}, {"n": "Private Bank", "v": 1.14}, {"n": "Auto", "v": 1.14}, {"n": "Pharma", "v": -0.41}, {"n": "Realty", "v": -0.42}, {"n": "IT", "v": -0.53}];
+const MVS=[{"n": "Bank of Baroda", "v": 5.77}, {"n": "Mahindra & Mahindra", "v": 5.3}, {"n": "Samvardhana Motherson", "v": 4.81}, {"n": "Adani Ports", "v": -1.84}, {"n": "LTM", "v": -2.16}, {"n": "Adani Green Energy", "v": -3.26}],SECS=[{"n": "PSU Bank", "v": 2.94}, {"n": "Auto", "v": 2.14}, {"n": "Private Bank", "v": 1.14}, {"n": "Pharma", "v": -0.41}, {"n": "Realty", "v": -0.42}, {"n": "IT", "v": -0.53}];
 const OIB={"lb": {"n": 64, "top": [{"s": "COROMANDEL", "p": 6.49, "o": 91.2}, {"s": "NAVINFLUOR", "p": 5.79, "o": 68.8}, {"s": "CUB", "p": 3.08, "o": 17.3}]}, "sb": {"n": 44, "top": [{"s": "COCHINSHIP", "p": -8.16, "o": 39.6}, {"s": "AMBER", "p": -1.37, "o": 12.8}, {"s": "BPCL", "p": -0.14, "o": 11.3}]}, "sc": {"n": 75, "top": [{"s": "RBLBANK", "p": 2.3, "o": -8.2}, {"s": "POWERINDIA", "p": 2.81, "o": -7.1}, {"s": "NAM-INDIA", "p": 0.75, "o": -6.0}]}, "lu": {"n": 28, "top": [{"s": "ICICIBANK", "p": -0.83, "o": -7.5}, {"s": "IREDA", "p": -0.28, "o": -6.5}, {"s": "ADANIGREEN", "p": -2.69, "o": -5.8}]}};
 const OIQ=[['lb','Long buildup','Price ▲ · OI ▲','u'],['sb','Short buildup','Price ▼ · OI ▲','d'],['sc','Short covering','Price ▲ · OI ▼','u'],['lu','Long unwinding','Price ▼ · OI ▼','d']];
 function renderOib(){$('#mvx').innerHTML=`<div class="oib">${OIQ.map(([k,t,h,c])=>`<div class="oib-q ${c}"><div class="oib-h"><b>${t}</b><span class="oib-n">${OIB[k].n}</span></div><span class="oib-s">${h}</span><span class="oib-t">Top: ${OIB[k].top.slice(0,1).map(x=>`${x.s} <em>${x.p>0?'+':'−'}${Math.abs(x.p).toFixed(1)}%</em>`).join('')}</span></div>`).join('')}</div>`;

@@ -456,6 +456,7 @@ addEventListener('DOMContentLoaded',function(){
     {id:'one', sel:'.hg-one',    name:'Learning',                     note:'One idea at a time'},
     {id:'dl',  sel:'.hg-dl',     name:'Movers · OI buildup',     note:'Nifty 100, sectors, OI buildup'},
     {id:'bk',  sel:'.hg-bk',     name:'Baskets',                      note:'Marketplace baskets and returns'},
+    {id:'ipo', sel:'.hg-ipo',    name:'IPOs',                         note:'Open and upcoming IPOs with the AlphaPad score'},
     {id:'jr',  sel:'#journal',   name:'Trade journal',                note:'Your trades, stats and insights (sample)'},
     {id:'scan',sel:'#scan',      name:'Market scan · Screener',  note:'Volume, delivery, 20-day highs and lows'},
     {id:'wh',  sel:'#happening', name:'What’s happening',        note:'Company filings in three groups'}];
@@ -463,18 +464,18 @@ addEventListener('DOMContentLoaded',function(){
   function byId(id){return W.filter(function(w){return w.id===id})[0]}
   /* Each preset fixes the order and width of every card. People choose only what is shown;
      we decide where it goes, so the layout never breaks. Cards not in the preset can be added; they join at the end at their default width. */
-  var DEF_SIZE={sd:2,gm:1,tc:1,mk:1,fo:1,tl:1,one:1,dl:2,bk:2,jr:4,scan:4,wh:4};
+  var DEF_SIZE={sd:2,gm:1,tc:1,mk:1,fo:1,tl:1,one:1,dl:2,bk:2,ipo:1,jr:4,scan:4,wh:4};
   var PRESETS=[
     {id:'basic',  name:'Basic',          icon:'☀️', note:'A calm start: today, the pick, calls and levels',
-     cards:[['sd',2],['gm',1],['tc',1],['mk',1],['dl',2],['fo',1],['tl',1],['one',1],['bk',2],['jr',4],['scan',4],['wh',4]],on:['sd','gm','tc','mk','dl','fo','tl','one','bk']},
+     cards:[['sd',2],['gm',1],['tc',1],['mk',1],['dl',2],['fo',1],['tl',1],['one',1],['ipo',1],['bk',2],['jr',4],['scan',4],['wh',4]],on:['sd','gm','tc','mk','dl','fo','tl','one','ipo','bk']},
     {id:'options',name:'Options trader', icon:'\\uD83C\\uDFAF', note:'Calls, levels and OI up front, then your journal',
-     cards:[['tc',1],['dl',2],['mk',1],['tl',1],['sd',2],['fo',1],['jr',4],['scan',4],['gm',1],['one',1],['bk',2],['wh',4]],on:['tc','dl','mk','tl','sd','fo','jr']},
+     cards:[['tc',1],['dl',2],['mk',1],['tl',1],['sd',2],['fo',1],['jr',4],['scan',4],['gm',1],['one',1],['ipo',1],['bk',2],['wh',4]],on:['tc','dl','mk','tl','sd','fo','jr']},
     {id:'picker', name:'Stock picker',   icon:'\\uD83D\\uDD0D', note:'The pick, scans, movers and filings',
-     cards:[['sd',2],['mk',1],['tl',1],['dl',2],['bk',2],['fo',1],['scan',4],['wh',4],['gm',1],['tc',1],['one',1],['jr',4]],on:['sd','mk','tl','dl','bk','fo','scan','wh']},
+     cards:[['sd',2],['mk',1],['tl',1],['dl',2],['bk',2],['fo',1],['ipo',1],['scan',4],['wh',4],['gm',1],['tc',1],['one',1],['jr',4]],on:['sd','mk','tl','dl','bk','fo','ipo','scan','wh']},
     {id:'investor',name:'Investor',      icon:'\\uD83C\\uDF31', note:'Baskets, the big picture and filings',
-     cards:[['gm',1],['one',1],['mk',1],['sd',2],['bk',2],['tl',1],['wh',4],['tc',1],['fo',1],['dl',2],['jr',4],['scan',4]],on:['gm','one','mk','sd','bk','tl','wh']},
+     cards:[['gm',1],['one',1],['mk',1],['sd',2],['bk',2],['tl',1],['ipo',1],['wh',4],['tc',1],['fo',1],['dl',2],['jr',4],['scan',4]],on:['gm','one','mk','sd','bk','tl','ipo','wh']},
     {id:'learner',name:'Learner',        icon:'\\uD83D\\uDCDA', note:'Brief, one idea a day and the calendar',
-     cards:[['gm',1],['one',1],['sd',2],['tl',1],['mk',1],['bk',2],['tc',1],['fo',1],['dl',2],['jr',4],['scan',4],['wh',4]],on:['gm','one','sd','tl','mk','bk']}];
+     cards:[['gm',1],['one',1],['sd',2],['tl',1],['mk',1],['bk',2],['tc',1],['fo',1],['ipo',1],['dl',2],['jr',4],['scan',4],['wh',4]],on:['gm','one','sd','tl','mk','bk']}];
   var ALL=W.map(function(w){return w.id});
   function presetById(id){return PRESETS.filter(function(p){return p.id===id})[0]}
   var KEY='ap-dash-v4',S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -737,6 +738,74 @@ def _inject(out, css, head_js='', body_top=''):
         out = out.replace('<body>', '<body>\n' + body_top, 1)
     return out
 
+# ---------------------------------------------------------------- Dashboard: IPOs card
+# Same sample IPOs, AlphaPad scores and listed track record as the phone app (tools/app.js), so both show the same numbers.
+IPO_TODAY = '12 Nov'
+IPO_CSS = """
+/* IPOs card: live issues with the AlphaPad score, and the listed track record */
+.ipo-k{font:var(--type-caption);color:var(--text-tertiary)}
+.ipo-l{display:grid;gap:2px;margin:2px 0 0}
+.ipo-r{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
+.ipo-ring text{font-family:var(--font-sans);font-variant-numeric:tabular-nums}
+.ipo-n{min-width:0}.ipo-n b{display:block;font:var(--type-label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipo-n small{display:flex;align-items:center;gap:6px;margin-top:3px;font:var(--type-caption);color:var(--text-tertiary);white-space:nowrap;overflow:hidden}
+.ipo-c{flex:none;padding:2px 7px;border-radius:var(--radius-pill);font:600 11px/1.3 var(--font-sans);white-space:nowrap;background:var(--surface-glass);color:var(--text-secondary)}
+.ipo-c.open{background:rgba(0,201,154,.14);color:var(--teal)}.ipo-c.soon{background:rgba(240,160,75,.14);color:var(--amber)}.ipo-c.list{background:rgba(50,130,232,.14);color:#6AA6F0}
+:root[data-theme="light"] .ipo-c.open{color:#00805F}:root[data-theme="light"] .ipo-c.soon{color:#A65F12}:root[data-theme="light"] .ipo-c.list{color:#1F5FB0}
+.ipo-tr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px;padding-top:10px;border-top:1px solid var(--border-decorative);font:var(--type-caption);color:var(--text-tertiary)}
+.ipo-trt b{color:var(--text-primary);font-weight:600}
+.ipo-bars{position:relative;flex:none;display:flex;gap:4px;height:30px}.ipo-bars::before{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:var(--border-control);opacity:.5}
+.ipo-bars i{position:relative;width:7px;height:100%}.ipo-bars i::after{content:"";position:absolute;left:0;right:0;bottom:50%;height:var(--h);border-radius:2px 2px 0 0;background:var(--teal)}
+.ipo-bars i.d::after{top:50%;bottom:auto;border-radius:0 0 2px 2px;background:var(--slate-500)}
+"""
+IPO_INFO = (" ['.hg-ipo .hc-head .eyebrow','IPOs','Mainboard IPOs that are open, opening soon or about to list. Each carries the AlphaPad score out of 10 "
+            "on business, financials, valuation and governance, set before the issue opens. The bars show every scored IPO since listing against its "
+            "issue price, losses included.','Facts: SEBI offer documents and NSE/BSE issue pages · Score: AlphaPad research desk · Sample IPOs'],\n")
+
+
+def _ipo_card():
+    import math, os, re
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.js'), encoding='utf-8').read()
+    ipos = re.findall(r"\{n:'([^']+)',sec:'[^']*',st:'(\w+)',stt:'([^']*)',size:'([^']*)',band:'[^']*',lot:'[^']*',min:'[^']*',sub:'([^']*)',"
+                      r"dates:\[(.*?)\]\],\s*sc:([\d.]+)", js[js.index('var IPOS=['):js.index('var IPOREC=[')], re.S)
+    rec = re.findall(r"\{n:'([^']+)',d:'([^']+)',sc:[\d.]+,iss:([\d.]+),lst:[\d.]+,cur:([\d.]+)\}", js[js.index('var IPOREC=['):])
+    assert len(ipos) == 4 and len(rec) == 8, (len(ipos), len(rec))
+
+    def ring(v):
+        c = 2 * math.pi * 16; tone = '#00C99A' if v >= 7 else '#F0A04B' if v >= 6 else '#7B8799'
+        return ('<svg class="ipo-ring" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="AlphaPad score %.1f of 10">'
+                '<circle cx="20" cy="20" r="16" fill="none" stroke="var(--border-decorative)" stroke-width="4"/>'
+                '<circle cx="20" cy="20" r="16" fill="none" stroke="%s" stroke-width="4" stroke-linecap="round" stroke-dasharray="%.1f %.1f" transform="rotate(-90 20 20)"/>'
+                '<text x="20" y="21" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="var(--text-primary)">%.1f</text></svg>') % (v, tone, c * v / 10, c, v)
+    rows = ''
+    for n, st, stt, size, sub, dates, sc in ipos:
+        last = re.findall(r"\['[^']*','([^']*)'", dates)[-1]
+        chip, det = {'open': (stt.replace('Open now', 'Open'), sub), 'list': (stt.replace('Closed · l', 'L'), sub),
+                     'soon': (stt, size + ' issue'), 'done': ('Listed today' if last == IPO_TODAY else stt, sub)}[st]
+        rows += ('<div class="ipo-r">%s<span class="ipo-n"><b>%s</b><small><span class="ipo-c%s">%s</span>%s</small></span></div>'
+                 % (ring(float(sc)), n, '' if st == 'done' else ' ' + st, chip, det))
+    g = [(n, d, (float(c) / float(i) - 1) * 100) for n, d, i, c in reversed(rec)]  # oldest first
+    mx = max(abs(x[2]) for x in g); up = sum(1 for x in g if x[2] >= 0)
+    bars = ''.join('<i class="%s" style="--h:%d%%" title="%s · listed %s · %s%.1f%% vs issue"></i>'
+                   % ('u' if p >= 0 else 'd', max(6, round(abs(p) / mx * 50)), n, d, '+' if p >= 0 else '−', abs(p)) for n, d, p in g)
+    lab = ', '.join('%s %s%.1f%%' % (n, '+' if p >= 0 else '−', abs(p)) for n, d, p in g)
+    return ('    <article class="card hg-ipo" aria-label="IPOs">\n'
+            '      <div class="hc-head"><span class="eyebrow">IPOs</span><span class="ipo-k">AlphaPad score / 10</span></div>\n'
+            '      <div class="ipo-l">' + rows + '</div>\n'
+            '      <div class="ipo-tr"><span class="ipo-trt"><b>' + '%d of %d' % (up, len(g)) + '</b> scored IPOs trade above issue price</span>'
+            '<span class="ipo-bars" role="img" aria-label="Listed IPO track record, oldest first: ' + lab + '">' + bars + '</span></div>\n'
+            '      <div class="hc-foot"><span>Sample IPOs · not a recommendation</span><a href="today-demo-2026-11-12.html#ipos">IPO corner →</a></div>\n'
+            '    </article>\n')
+
+
+def _with_ipo(out):
+    """The dashboard's copy of Home, with the IPOs card after Baskets and its (i) note."""
+    end = ('      <div class="hc-foot"><span>Not investment advice</span><a href="https://dev.alphapad.in/baskets">All baskets →</a></div>\n'
+           '    </article>\n')
+    info = " ['.hg-bk .hc-head .eyebrow','Baskets',"
+    assert out.count(end) == 1 and out.count(info) == 1
+    return out.replace(end, end + _ipo_card(), 1).replace(info, IPO_INFO + info, 1)
+
 
 def make(out):
     from sotd import SOTD
@@ -750,7 +819,7 @@ def make(out):
     lm = jd[-1]['d'][:7]; jm = [t for t in jd if t['d'][:7] == lm]
     wr = round(sum(1 for t in jm if t['pnl'] > 0) / len(jm) * 100); net = sum(t['pnl'] for t in jm)
     b = b.replace('JWR%', f'{wr}%').replace('JNET', ('+' if net >= 0 else '\u2212') + '\u20B9' + f'{abs(net):,}')
-    d = _inject(out, D_CSS + J_CSS + OB_CSS, jdata + DP_JS + J_JS + D_JS)
+    d = _inject(_with_ipo(out), D_CSS + IPO_CSS + J_CSS + OB_CSS, jdata + DP_JS + J_JS + D_JS)
     a = _inject(out, SPLASH_CSS + A_CSS + J_CSS + AT_CSS, A_JS + jdata + J_JS + AT_JS, SPLASH)
     jp = _inject(out, open(os.path.join(here, 'journal_page.css')).read(), jdata + '<script>' + open(os.path.join(here, 'journal_page.js')).read() + '</script>')
     titles = {'idea-a.html': 'AlphaPad · Idea A', 'idea-b.html': 'AlphaPad · Idea B', 'idea-b-dashboard.html': 'AlphaPad · Dashboard', 'idea-b-journal.html': 'AlphaPad · Trade journal'}
