@@ -51,8 +51,8 @@ LVIZ = json.dumps({x: lviz_for(x) for x in ['term', 'relation', 'learning']}, en
 # hero tweaks: CTA row instead of chips; links go to the full brief
 hero=re.sub(r'<div class="chips">.*?</div>',
   f'<div class="home-cta"><a class="btn primary read-cta" href="{BRIEF}#brief">Read today\'s full brief →</a>'
-  '<button class="btn ghost listen-cta" id="listenBtn">▶ Listen · 4:46</button></div>'
-  '<div class="toc"><div class="toc-h"><span class="eyebrow">In today\'s brief</span><span>5 stories · tap one to hear it</span></div><ol id="toc"></ol></div>',hero,count=1,flags=re.S)
+  '<button class="btn ghost listen-cta" id="listenBtn">▶ Listen · 4:28</button></div>'
+  '<div class="toc"><div class="toc-h"><span class="eyebrow">In today\'s brief</span><span>4 stories · tap one to hear it</span></div><ol id="toc"></ol></div>',hero,count=1,flags=re.S)
 hero=hero.replace('<span class="src">Today\'s numbers arrive after the 3:30 pm close</span>','')
 def _bal(h, start):
     k = h.index(start); depth = 0
@@ -868,13 +868,13 @@ renderStreak();
 document.addEventListener('click',e=>{{const m=$('#apMenu'),b=$('#apMore');if(b.contains(e.target)){{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}}else if(!m.contains(e.target)||e.target.closest('a')){{m.hidden=true;b.setAttribute('aria-expanded','false')}}}});
 /* ================= AUDIO (same file and chapters as the full brief) ================= */
 const AUD=new Audio('demo/springpad-today-2026-11-12.m4a');AUD.preload='metadata';
-const CH=[{{t:'Market in 30 seconds',start:0}},{{t:'Foreign investors are back',start:39.85}},{{t:'Banks lead, IT lags',start:85.79}},{{t:'Oil slips below 90 dollars',start:133.37}},{{t:'Silver and gold climb',start:174.62}},{{t:"Anthropic's giant IPO",start:204.7}},{{t:'Quick hits, term of the day, sign-off',start:239.17}}];
+const CH=[{{t:'Market in 30 seconds',start:0.0}},{{t:'Foreign investors are back',start:39.75}},{{t:'Banks lead, IT lags',start:90.28}},{{t:'Crude oil cheaper than a month ago',start:137.76}},{{t:'Silver up, gold down',start:177.1}},{{t:'Quick hits, term of the day, sign-off',start:216.98}}];
 $('#chapters').innerHTML=CH.map((c,i)=>`<button aria-label="Chapter ${{i+1}}: ${{c.t}}"></button>`).join('');
 let ch=-1,playing=false,sp=0;const mmss=t=>`${{Math.floor(t/60)}}:${{String(Math.floor(t%60)).padStart(2,'0')}}`;
 function showChapter(i){{if(i===ch)return;ch=i;[...$('#chapters').children].forEach((b,j)=>b.className=j<i?'done':j===i?'now':'');$('#pSub').textContent=CH[i].t}}
-function play(on){{playing=on;$('#playBtn').textContent=on?'❚❚':'▶';$('#listenBtn').textContent=on?'❚❚ Pause':'▶ Listen · 4:46';if(on){{if(ch<0)showChapter(0);AUD.play()}}else AUD.pause()}}
+function play(on){{playing=on;$('#playBtn').textContent=on?'❚❚':'▶';$('#listenBtn').textContent=on?'❚❚ Pause':'▶ Listen · 4:28';if(on){{if(ch<0)showChapter(0);AUD.play()}}else AUD.pause()}}
 AUD.addEventListener('timeupdate',()=>{{const t=AUD.currentTime;let i=0;CH.forEach((c,j)=>{{if(t>=c.start)i=j}});showChapter(i);
-  $('#pTitle').textContent=`Chapter ${{i+1}} of ${{CH.length}} · ${{mmss(t)}} / ${{mmss(AUD.duration||286)}}`}});
+  $('#pTitle').textContent=`Chapter ${{i+1}} of ${{CH.length}} · ${{mmss(t)}} / ${{mmss(AUD.duration||268)}}`}});
 AUD.addEventListener('ended',()=>play(false));
 $('#playBtn').onclick=()=>play(!playing);$('#listenBtn').onclick=()=>play(!playing);
 $('#chapters').onclick=e=>{{const i=[...$('#chapters').children].indexOf(e.target);if(i>=0){{AUD.currentTime=CH[i].start+.05;ch=-1;showChapter(i);play(true)}}}};

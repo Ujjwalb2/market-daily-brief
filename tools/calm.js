@@ -30,7 +30,7 @@
         '<p>'+S.left+' ideas left today to keep it. <a class="l" href="'+L.learn+'">Learn →</a></p>'+
         '<div class="row"><span>🏆 Rank <b>#'+S.rank+'</b> this week</span><span>'+(S.next-S.n)+' day to your '+S.next+'-day mark</span></div></div>'+
       '<div class="pop menu" id="mnP" role="menu" aria-label="All pages and tools" hidden>'+
-        '<div class="g">Your day</div><a role="menuitem" href="calm.html">Today<small>this page</small></a><a role="menuitem" href="'+L.dash+'">Dashboard<small>your cards</small></a><a role="menuitem" href="'+L.journal+'">Trade journal<small>P&amp;L, reviews</small></a><a role="menuitem" href="'+L.brief+'">Today’s full brief<small>4:46</small></a>'+
+        '<div class="g">Your day</div><a role="menuitem" href="calm.html">Today<small>this page</small></a><a role="menuitem" href="'+L.dash+'">Dashboard<small>your cards</small></a><a role="menuitem" href="'+L.journal+'">Trade journal<small>P&amp;L, reviews</small></a><a role="menuitem" href="'+L.brief+'">Today’s full brief<small>4:28</small></a>'+
         '<div class="g">Trade</div><a role="menuitem" href="'+L.bt+'" target="_blank" rel="noopener">Backtesting<small>replay ↗</small></a><a role="menuitem" href="'+L.screener+'">Screener</a><a role="menuitem" href="'+L.studio+'">Option Studio</a><a role="menuitem" href="'+L.baskets+'">Baskets</a>'+
         '<div class="g">Learn</div><a role="menuitem" href="'+L.lms+'">LMS<small>courses</small></a>'+
         '<hr><button type="button" role="menuitem" id="setupB">Change my screen<small>3 questions</small></button><button type="button" role="menuitem" class="rst" id="rstB">Start fresh<small>clears this device</small></button></div>'+
