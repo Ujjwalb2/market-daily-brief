@@ -1330,7 +1330,7 @@ function slideVisual(s){
   if(s.ipo)return `<div class="stepper" style="margin:8px 0">${['Opens','Closes','Allotment','Lists'].map((l,i)=>`<div class="step ${i===0?'now':''}"><i></i>${l}<b>${['11 Nov','13 Nov','16 Nov','18 Nov'][i]}</b></div>`).join('')}</div>`;
   return ''}
 function renderSlide(){const s=STORIES[si];
-  $('#slide').innerHTML=`<div class="slide"><div><div class="tag"><span class="chip ${s.chip}">${s.tag}</span><span class="src">Story ${si+1} of ${STORIES.length} · ${s.dur} listen</span></div><h3>${s.h}</h3>
+  $('#slide').innerHTML=`<div class="slide"><div><div class="tag"><span class="chip ${s.chip}">${s.tag}</span><span class="asof-pill sm" title="News from the Wednesday 11 Nov session"><i></i>Wed 11 Nov</span><span class="src">Story ${si+1} of ${STORIES.length} · ${s.dur} listen</span></div><h3>${s.h}</h3>
    <div class="three"><div><div class="eyebrow">What happened</div><p>${s.hap}</p></div><div><div class="eyebrow">Why it matters</div><p>${s.why}</p></div><div class="for-you"><div class="eyebrow">For you</div><p>${s.you}</p></div></div></div>
    <div class="visual" style="--vis:${s.vis}"><div class="big">${s.n}</div>${slideVisual(s)}<div class="src">Source: ${s.src} · Story so far · Share</div></div></div>`;
   $('#segs').innerHTML=STORIES.map((_,i)=>`<button aria-label="Story ${i+1}" class="${i<si?'done':i===si?'now':''}"></button>`).join('');
